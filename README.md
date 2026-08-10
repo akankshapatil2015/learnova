@@ -4,11 +4,11 @@ A responsive partial clone of the Accredian Enterprise landing page built as a F
 
 ## Live Demo
 
-Add your Vercel URL here after deployment.
+https://accredian-enterprise-clone-six-peach.vercel.app/
 
 ## GitHub
 
-Add your GitHub repository URL here.
+https://github.com/akankshapatil2015/accredian-enterprise-clone
 
 ## Tech Stack
 

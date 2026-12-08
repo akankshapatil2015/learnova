@@ -4,3 +4,8 @@ out/
 .env*
 *.log
 .DS_Store
+
+# Local AI-assistant instructions
+AGENTS.md
+CLAUDE.md
+*.tsbuildinfo

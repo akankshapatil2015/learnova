@@ -1,5 +1,3 @@
-"use client";
-
 import { faqs } from "@/lib/constants";
 import Container from "../common/Container";
 import SectionHeading from "../common/SectionHeading";

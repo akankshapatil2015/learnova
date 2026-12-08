@@ -55,9 +55,9 @@ export default function ContactCTA() {
                 <input name="company" required placeholder="Company" className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500 sm:col-span-2" />
                 <textarea name="message" placeholder="Tell us about your training needs" rows={4} className="resize-none rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500 sm:col-span-2" />
               </div>
-              <button disabled={status === "loading"} type="submit" className="mt-5 w-full rounded-xl bg-blue-600 px-5 py-3.5 font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60">
+              <Button type="submit" disabled={status === "loading"} className="mt-5 w-full">
                 {status === "loading" ? "Sending..." : "Enquire Now"}
-              </button>
+              </Button>
               {status === "success" && <p className="mt-3 text-sm font-semibold text-green-600">Thanks! Your enquiry was submitted successfully.</p>}
               {status === "error" && <p className="mt-3 text-sm font-semibold text-red-600">Something went wrong. Please try again.</p>}
             </form>

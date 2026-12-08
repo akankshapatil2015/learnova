@@ -1,9 +1,11 @@
+import { cn } from "@/lib/utils";
+
 export default function Container({
   children,
-  className = "",
+  className,
 }: {
   children: React.ReactNode;
   className?: string;
 }) {
-  return <div className={`section-shell ${className}`}>{children}</div>;
+  return <div className={cn("section-shell", className)}>{children}</div>;
 }

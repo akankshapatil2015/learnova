@@ -7,9 +7,9 @@ export default function Testimonials() {
   return (
     <section id="testimonials" className="bg-slate-50 section-pad">
       <Container>
-        <SectionHeading eyebrow="Testimonials from Our Partners" title="What Our Clients Are Saying" />
+        <SectionHeading eyebrow="Customer stories" title="What L&D and engineering leaders say" />
         <div className="grid gap-5 lg:grid-cols-3">
-          {testimonials.map((item) => <TestimonialCard key={item.company} {...item} />)}
+          {testimonials.map((item) => <TestimonialCard key={item.name} {...item} />)}
         </div>
       </Container>
     </section>

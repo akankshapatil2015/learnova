@@ -1,17 +1,21 @@
 import Container from "../common/Container";
 import SectionHeading from "../common/SectionHeading";
 import Card from "../common/Card";
-import { edge } from "@/lib/constants";
+import { reasons } from "@/lib/constants";
 
-export default function AccredianEdge() {
+export default function WhyLearnova() {
   return (
-    <section id="edge" className="section-pad">
+    <section id="why" className="section-pad">
       <Container>
-        <SectionHeading eyebrow="The Accredian Edge" title="Key Aspects of Our Strategic Training" description="A practical, outcome-focused approach to enterprise learning." />
+        <SectionHeading
+          eyebrow="Why Learnova"
+          title="Training that shows up in the work"
+          description="Most corporate training is forgotten within weeks. Ours is designed around how teams actually learn and apply new skills."
+        />
         <div className="grid gap-5 md:grid-cols-2">
-          {edge.map(({ icon: Icon, title, text }) => (
+          {reasons.map(({ icon: Icon, title, text }) => (
             <Card key={title} className="flex gap-5">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
                 <Icon size={24} aria-hidden />
               </div>
               <div>

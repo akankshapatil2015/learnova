@@ -1,119 +1,165 @@
+/*
+ * Page content for Learnova, a fictional company created for a portfolio project.
+ * Client names, people, quotes and figures below are invented for the demo.
+ */
 import {
+  BadgeCheck,
   BarChart3,
-  BookOpenCheck,
-  Brain,
+  Bot,
   BriefcaseBusiness,
-  Building2,
-  Code2,
+  CalendarRange,
+  ClipboardCheck,
+  Cloud,
+  Compass,
   Crown,
   Database,
-  Gauge,
-  Landmark,
-  LaptopMinimalCheck,
-  Layers3,
-  Lightbulb,
-  MonitorSmartphone,
+  GraduationCap,
+  Layers,
+  LineChart,
+  PenTool,
   Rocket,
-  Route,
-  SearchCheck,
-  Settings,
   ShieldCheck,
   Sparkles,
-  Target,
+  UserRoundCog,
   Users,
+  Video,
 } from "lucide-react";
 import type { FAQ, Feature, Stat, Step, Testimonial } from "@/types";
 
 export const heroHighlights = [
-  "Tailored Solutions",
-  "Industry Insights",
-  "Expert Guidance",
-  "Measurable Impact",
+  "Programs mapped to your goals",
+  "Live, practitioner-led cohorts",
+  "Progress dashboards for L&D",
+  "Certificates teams earn",
 ] as const;
 
 export const stats: Stat[] = [
-  { value: "10K+", label: "Professionals trained for exceptional career success" },
-  { value: "200+", label: "Sessions delivered with unmatched learning excellence" },
-  { value: "5K+", label: "Active learners engaged in dynamic courses" },
-  { value: "95%", label: "Learner satisfaction across our programs" },
+  { value: "18K+", label: "Employees upskilled across partner companies" },
+  { value: "60+", label: "Programs across AI, data, product and leadership" },
+  { value: "4.8/5", label: "Average rating from live cohort sessions" },
+  { value: "87%", label: "Learners who complete their program" },
 ];
 
+/** Fictional companies, shown as text wordmarks. */
 export const clients: string[] = [
-  "ADP", "BAYER", "RELIANCE", "TATA", "WIPRO", "ICICI",
-  "HDFC", "DELOITTE", "CAPGEMINI", "KPMG", "ACCENTURE", "IBM",
+  "Brightwave Retail", "Kestrel Labs", "Orbitly", "Harborline",
+  "Quillon Bank", "Meridia Health", "Fieldstone Logistics", "Arcwise",
+  "Tidewell Energy", "Ironleaf Foods", "Veltra Motors", "Sundial Insurance",
 ];
 
-export const edge: Feature[] = [
-  { icon: Target, title: "Business-Aligned Learning", text: "Programs start from business goals and translate them into practical capability building." },
-  { icon: Users, title: "Expert-Led Training", text: "Learn from experienced practitioners who bring real-world context into every session." },
-  { icon: BarChart3, title: "Measurable Outcomes", text: "Use structured measurement and feedback to understand learner and program impact." },
-  { icon: Sparkles, title: "Future-Ready Skills", text: "Prepare teams for emerging technology, leadership and digital transformation." },
+export const reasons: Feature[] = [
+  {
+    icon: Compass,
+    title: "Start from business goals",
+    text: "Every engagement begins with the outcomes your leaders care about, then works back to the skills that move them.",
+  },
+  {
+    icon: Users,
+    title: "Taught by practitioners",
+    text: "Sessions are led by people who do the work today — engineers, product leads and managers, not career lecturers.",
+  },
+  {
+    icon: BarChart3,
+    title: "Progress you can see",
+    text: "L&D teams get a live view of attendance, assessments and skill growth for every cohort, not a report at the end.",
+  },
+  {
+    icon: Sparkles,
+    title: "Built to apply at work",
+    text: "Learners finish projects on their own team's problems, so new skills show up in day-to-day work straight away.",
+  },
 ];
 
-export const solutions: Feature[] = [
-  { icon: Lightbulb, title: "Product & Innovation Hub", text: "Build product thinking, innovation and customer-centric problem solving." },
-  { icon: Brain, title: "Gen-AI Mastery", text: "Help teams understand and apply generative AI responsibly at work." },
-  { icon: Crown, title: "Leadership Elevation", text: "Strengthen leadership capability, communication and strategic decision-making." },
-  { icon: Database, title: "Tech & Data Insights", text: "Develop modern technology, analytics and data-driven business skills." },
-  { icon: Settings, title: "Operations Excellence", text: "Improve execution, process thinking and operational effectiveness." },
-  { icon: MonitorSmartphone, title: "Digital Enterprise", text: "Equip teams to thrive in fast-changing digital business environments." },
-  { icon: Landmark, title: "Fintech Innovation Lab", text: "Explore financial technology, digital finance and innovation-led growth." },
+export const programs: Feature[] = [
+  { icon: Bot, title: "Applied AI for Teams", text: "Use generative AI safely and productively in everyday workflows, from prompting to evaluation." },
+  { icon: Database, title: "Data & Analytics", text: "SQL, dashboards and data storytelling for teams that need to make decisions with numbers." },
+  { icon: PenTool, title: "Product Management", text: "Discovery, prioritisation and roadmapping for new and growing product teams." },
+  { icon: Crown, title: "Leadership & Management", text: "Coaching, feedback and decision-making for first-time and senior managers." },
+  { icon: Cloud, title: "Cloud & DevOps", text: "Modern delivery practices — cloud foundations, CI/CD and observability." },
+  { icon: ShieldCheck, title: "Security Essentials", text: "Practical security habits for engineering and non-engineering teams alike." },
 ];
 
-export const segmentation: Feature[] = [
-  { icon: Layers3, title: "Program Specific", text: "Learning journeys mapped to your organization's programs and priorities." },
-  { icon: Building2, title: "Industry Specific", text: "Context-rich training aligned with your business and industry." },
-  { icon: BookOpenCheck, title: "Topic Specific", text: "Focused modules for the exact skills your teams need today." },
-  { icon: Gauge, title: "Level Specific", text: "Right-sized learning for emerging, mid-level and senior professionals." },
+export const formats: Feature[] = [
+  { icon: Video, title: "Live cohorts", text: "Instructor-led online sessions with peers from your company, over 4–12 weeks." },
+  { icon: CalendarRange, title: "Intensive workshops", text: "One to three-day deep dives for a team that needs a skill quickly." },
+  { icon: GraduationCap, title: "Self-paced + mentor", text: "Flexible modules with weekly mentor check-ins for busy schedules." },
+  { icon: Layers, title: "Custom academies", text: "A multi-program learning path built and branded for your organisation." },
 ];
 
 export const audiences: Feature[] = [
-  { icon: Code2, title: "Tech Professionals", text: "Enhance expertise, embrace tech and drive innovation." },
-  { icon: BriefcaseBusiness, title: "Non-Tech Professionals", text: "Adapt digitally and collaborate confidently in tech environments." },
-  { icon: Rocket, title: "Emerging Professionals", text: "Develop powerful skills for rapid career growth." },
-  { icon: ShieldCheck, title: "Senior Professionals", text: "Strengthen leadership and make stronger strategic decisions." },
+  { icon: Rocket, title: "New joiners", text: "Get graduates and lateral hires productive faster with structured onboarding tracks." },
+  { icon: BriefcaseBusiness, title: "Individual contributors", text: "Deepen technical and functional skills as roles and tools change." },
+  { icon: UserRoundCog, title: "People managers", text: "Build the habits that help managers grow, retain and lead their teams." },
+  { icon: LineChart, title: "Senior leaders", text: "Make sharper strategic calls on AI, data and organisational change." },
 ];
 
-export const catSteps: Step[] = [
-  { number: "01", icon: SearchCheck, title: "Skill Gap Analysis", text: "Identify capability gaps and connect them to organizational priorities." },
-  { number: "02", icon: Route, title: "Customized Training Plan", text: "Create a tailored roadmap addressing organizational goals." },
-  { number: "03", icon: LaptopMinimalCheck, title: "Flexible Program Delivery", text: "Deliver adaptable programs aligned with industry and organizational needs." },
+export const steps: Step[] = [
+  {
+    number: "01",
+    icon: ClipboardCheck,
+    title: "Assess",
+    text: "We map current skills against the goals you share, using short assessments and conversations with team leads.",
+  },
+  {
+    number: "02",
+    icon: Layers,
+    title: "Design",
+    text: "You get a program plan — topics, format, schedule and success measures — that you approve before anything starts.",
+  },
+  {
+    number: "03",
+    icon: BadgeCheck,
+    title: "Deliver & measure",
+    text: "Cohorts run live, and your dashboard tracks progress and results so you can show the impact.",
+  },
 ];
 
 export const faqs: FAQ[] = [
   {
-    question: "What types of corporate training programs does Accredian offer?",
-    answer: "Accredian provides industry-specific, customizable training programs tailored to your organization's unique needs, covering domains such as leadership, technology, data and fintech.",
+    question: "How is a Learnova program different from an online course library?",
+    answer:
+      "A library gives people content; a Learnova program gives a team a shared, scheduled learning experience with live instructors, projects on real work and progress you can track.",
   },
   {
-    question: "What domain specializations are available?",
-    answer: "Our expertise includes Leadership Development, Tech & Data, Fintech, Digital Business, Product Innovation, Operations Management and Generative AI.",
+    question: "Can you tailor a program to our tools and industry?",
+    answer:
+      "Yes. We adapt examples, projects and exercises to your stack and sector, and can build a fully custom curriculum for larger groups.",
   },
   {
-    question: "Can programs be customized for our organization?",
-    answer: "Yes. Programs can be tailored around business goals, learner profiles, skill gaps, delivery format, duration and the outcomes your organization wants to achieve.",
+    question: "What is the minimum group size?",
+    answer: "Live cohorts start at 10 learners. For smaller teams we recommend the self-paced + mentor format.",
   },
   {
-    question: "What delivery formats are supported?",
-    answer: "Programs can be delivered through flexible online, instructor-led and blended learning formats depending on the organization's needs.",
+    question: "How do we measure whether it worked?",
+    answer:
+      "Success measures are agreed during the design step. You can track attendance, assessment scores and project outcomes in your dashboard throughout the program.",
   },
   {
-    question: "How do you measure learning outcomes?",
-    answer: "We use structured assessments, learner feedback, participation data and program-level outcomes to help organizations understand training effectiveness.",
+    question: "Do learners receive a certificate?",
+    answer: "Yes. Learners who complete the attendance and project requirements receive a verifiable digital certificate.",
   },
 ];
 
 export const testimonials: Testimonial[] = [
   {
-    company: "ADP",
-    quote: "We would like to thank Accredian for the wonderful support and the beautiful journey. The team turned our vision into reality with unparalleled dedication, service, and expertise.",
+    name: "Priya Menon",
+    role: "Head of L&D",
+    company: "Brightwave Retail",
+    quote:
+      "We finally had one place to see how every cohort was doing. Our managers stopped asking whether training was worth it once they saw the project results.",
   },
   {
-    company: "Bayer",
-    quote: "Accredian's commitment to excellence is unmatched. They consistently go the extra mile to ensure our needs are met and exceeded.",
+    name: "Rahul Deshpande",
+    role: "Engineering Manager",
+    company: "Kestrel Labs",
+    quote:
+      "The Applied AI cohort was taught by people who ship software. My team came back with workflows they still use every week.",
   },
   {
-    company: "Reliance",
-    quote: "Choosing Accredian for the learning and development of our employees was a beneficial decision. The value derived from the course is immense.",
+    name: "Ananya Rao",
+    role: "VP People",
+    company: "Quillon Bank",
+    quote:
+      "The design step made the difference — we agreed on what success looked like before the first session, and the program delivered against it.",
   },
 ];

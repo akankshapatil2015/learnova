@@ -1,16 +1,21 @@
 import Container from "../common/Container";
-import SectionHeading from "../common/SectionHeading";
 import ClientLogo from "../common/ClientLogo";
 import { clients } from "@/lib/constants";
 
 export default function Clients() {
   return (
-    <section id="clients" className="bg-slate-50 section-pad">
+    <section id="clients" aria-labelledby="clients-heading" className="py-14">
       <Container>
-        <SectionHeading eyebrow="Our Proven Partnerships" title="Successful Collaborations With the Industry’s Best" />
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-          {clients.map((client) => <ClientLogo key={client} name={client} />)}
-        </div>
+        <h2 id="clients-heading" className="text-center text-sm font-bold uppercase tracking-[0.16em] text-slate-600">
+          Teams learning with Learnova
+        </h2>
+        <ul className="mt-8 grid grid-cols-3 gap-2 sm:gap-3 md:grid-cols-4 lg:grid-cols-6">
+          {clients.map((client) => (
+            <li key={client}>
+              <ClientLogo name={client} />
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );

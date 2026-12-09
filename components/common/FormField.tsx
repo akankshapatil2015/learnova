@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export const fieldControlClass =
-  "mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 placeholder:text-slate-500 outline-none transition focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/30 aria-invalid:border-red-600 aria-invalid:focus-visible:ring-red-600/30";
+  "mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 placeholder:text-slate-500 outline-none transition focus-visible:border-brand-600 focus-visible:ring-2 focus-visible:ring-brand-600/30 aria-invalid:border-red-600 aria-invalid:focus-visible:ring-red-600/30";
 
 type ControlProps = {
   id: string;

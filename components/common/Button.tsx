@@ -5,11 +5,11 @@ import { cn } from "@/lib/utils";
 type Variant = "primary" | "secondary";
 
 const base =
-  "inline-flex items-center justify-center rounded-xl px-6 py-3.5 font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center rounded-xl px-6 py-3.5 font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-blue-600 text-white shadow-lg shadow-blue-600/20 hover:bg-blue-700",
-  secondary: "border border-slate-300 bg-white text-slate-900 hover:border-blue-500 hover:text-blue-600",
+  primary: "bg-brand-600 text-white shadow-lg shadow-brand-600/20 hover:bg-brand-700",
+  secondary: "border border-slate-300 bg-white text-slate-900 hover:border-brand-500 hover:text-brand-600",
 };
 
 type LinkButtonProps = { href: string; variant?: Variant } & Omit<ComponentProps<typeof Link>, "href">;

@@ -1,75 +1,54 @@
-# Accredian Enterprise – Partial Clone
+# Learnova for Enterprise
 
-A responsive partial clone of the Accredian Enterprise landing page built as a Full Stack Developer Intern assessment.
+Marketing site and lead-capture flow for **Learnova**, a fictional corporate-upskilling company. It's a portfolio project: the brand, logo, copy and product mockup are original, and the clients, people and figures on the page are illustrative.
 
-## Live Demo
+## Tech stack
 
-https://accredian-enterprise-clone-six-peach.vercel.app/
-
-## GitHub
-
-https://github.com/akankshapatil2015/accredian-enterprise-clone
-
-## Tech Stack
-
-- Next.js 16 (App Router)
-- React 19
-- TypeScript
-- Tailwind CSS v4
-- Lucide React
+- Next.js 16 (App Router) · React 19 · TypeScript
+- Tailwind CSS v4 with brand design tokens
 - Server Actions + `useActionState` for the enquiry form
-- Zod (one schema shared by client and server)
+- Zod — one schema shared by client and server
+- Lucide icons
 
-## Features
+## Highlights
 
-- Responsive desktop/tablet/mobile landing page
-- Sticky navigation with mobile drawer
-- Smooth section navigation
-- Reusable UI components
-- Data-driven statistics, client logos, solutions, audience cards and testimonials
-- Interactive FAQ accordion
-- Enquiry form with field-level validation that also works with JavaScript disabled
-- Accessible: WCAG 2.2 AA (axe-core), keyboard-friendly modal menu, skip link
-- SEO-friendly page metadata
-- Optimized local hero images using `next/image`
+- **Original brand.** SVG logo and favicon, indigo/amber palette defined as Tailwind theme tokens (`brand-*`, `accent-*`), and a hero "product mockup" built in HTML/CSS instead of stock imagery.
+- **Enquiry form that works without JavaScript.** Validation runs in the browser for instant feedback and again in a Server Action that treats every request as untrusted; with JS disabled the server re-renders field errors and the user's input.
+- **Accessible.** WCAG 2.2 AA with 0 axe-core violations at desktop and mobile widths; a native `<dialog>` mobile menu (focus containment, Escape, focus return, scroll lock); a WAI-ARIA accordion; a skip link; and `prefers-reduced-motion` support.
+- **Data-driven content.** All copy lives in typed objects in `lib/constants.ts`, and brand details in `lib/site.ts`.
+- **Mostly static.** Only the navigation, accordion and form ship JavaScript to the browser; everything else is a Server Component.
 
-## Project Structure
+## Project structure
 
 ```text
 app/
   actions/enquiry.ts      Server Action for the enquiry form
-  globals.css
-  layout.tsx
-  page.tsx
+  icon.svg                Favicon (Learnova mark)
+  globals.css             Tailwind setup and brand tokens
+  layout.tsx · page.tsx
 
 components/
-  common/                 Button, Card, FormField, Accordion…
+  common/                 Button, Card, Logo, FormField, Accordion…
   forms/EnquiryForm.tsx   Client form (useActionState)
   layout/                 Navbar, MobileMenu (<dialog>), Footer
-  section/                Page sections
+  section/                Page sections, incl. HeroVisual mockup
 
 lib/
+  site.ts                 Brand name, contact details
   constants.ts            Typed page content
   enquiry/schema.ts       Zod schema shared by client and server
   enquiry/store.ts        Persistence (placeholder until a database is added)
-  navigation.ts
-  utils.ts                cn() class-name helper
+  navigation.ts · utils.ts
 
 types/index.ts
-
-public/images/
-  corporate-big-hero.webp
-  logo.webp
 ```
 
-## Run Locally
+## Run locally
 
 ```bash
 npm install
-npm run dev
+npm run dev       # http://localhost:3000
 ```
-
-Open `http://localhost:3000`.
 
 Production build:
 
@@ -82,63 +61,19 @@ npm start
 
 The form posts to the `submitEnquiry` Server Action (`app/actions/enquiry.ts`) through React's `useActionState`.
 
-- **One schema, two checks.** `lib/enquiry/schema.ts` is used in the browser for instant feedback and again on the server, which treats every request as untrusted.
-- **Works without JavaScript.** The server returns per-field errors and the user's input, so the form re-renders correctly even when JS is disabled.
+- **One schema, two checks.** `lib/enquiry/schema.ts` gives instant feedback in the browser and is enforced again on the server.
 - **Accessible errors.** Invalid fields get `aria-invalid` and point at their message with `aria-describedby`; focus moves to the first invalid field and the result is announced through a live region.
-- **Minimal response.** The action returns only a status, a message, field errors and the user's own values — never internal data.
+- **Minimal response.** The action returns only a status, a message, field errors and the user's own values.
 
-Submissions are currently only acknowledged in the server log (by id and company, without personal data). Storing them in a database is the next step.
+Submissions are currently acknowledged in the server log only, by id and company and without personal data. Storing them in a database comes next.
 
-## Approach
+## Roadmap
 
-I first identified the major content groups on the reference page and converted them into reusable sections:
+- [ ] Store enquiries in Postgres, send email notifications, add spam protection and rate limiting
+- [ ] Admin dashboard for enquiries, behind authentication
+- [ ] Vitest + Testing Library unit tests, Playwright end-to-end tests, GitHub Actions CI
+- [ ] Open Graph images, sitemap and structured data
 
-1. Hero
-2. Track record/statistics
-3. Client partnerships
-4. Accredian Edge
-5. Domain expertise
-6. Course segmentation
-7. Target audiences
-8. CAT framework / how it works
-9. FAQ
-10. Testimonials
-11. Contact / lead capture
-12. Footer
+## AI usage
 
-Repeated UI patterns such as cards, buttons, section headings, statistics and accordions are implemented as reusable components. Content is kept in `lib/constants.ts` so sections remain data-driven rather than duplicating markup.
-
-## AI Usage
-
-AI tools, including ChatGPT, were used during development for:
-
-- Breaking the reference page into reusable components
-- Planning the Next.js App Router structure
-- Generating initial Tailwind/TypeScript implementation ideas
-- Troubleshooting responsive layout and component behavior
-- Reviewing accessibility and form-handling considerations
-- Improving the README and project organization
-
-The generated suggestions were reviewed and manually adapted. I made the final decisions around component structure, content organization, responsive breakpoints, visual hierarchy, API behavior and styling.
-
-## What I Would Improve With More Time
-
-- Connect enquiries to a real database/CRM
-- Add email notifications and spam protection
-- Add automated component/end-to-end tests
-- Add analytics and conversion tracking
-- Replace placeholder client wordmarks with approved brand assets
-- Further tune spacing and typography against additional reference screenshots
-- Add subtle production-ready animations and loading states
-- Run a full Lighthouse/accessibility pass and optimize Core Web Vitals
-
-## Deployment
-
-The project can be deployed directly to Vercel:
-
-```bash
-npm install
-npm run build
-```
-
-Then import the GitHub repository into Vercel and deploy.
+AI assistants (ChatGPT, Claude Code) helped with planning, implementation ideas, accessibility review and documentation. I reviewed, tested and adapted the output, and I made the final decisions on structure, design and behaviour.

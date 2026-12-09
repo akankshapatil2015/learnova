@@ -11,7 +11,7 @@ export default function CATFramework() {
           {catSteps.map(({ number, icon: Icon, title, text }) => (
             <li key={number} className="relative rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
               <div className="flex items-center justify-between">
-                <span className="text-4xl font-black text-blue-100" aria-hidden>{number}</span>
+                <span className="text-4xl font-black text-blue-500" aria-hidden>{number}</span>
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
                   <Icon size={24} aria-hidden />
                 </div>

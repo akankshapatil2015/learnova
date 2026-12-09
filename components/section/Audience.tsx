@@ -5,7 +5,7 @@ import { audiences } from "@/lib/constants";
 
 export default function Audience() {
   return (
-    <section id="audience" className="bg-blue-600 section-pad">
+    <section id="audience" className="bg-blue-700 section-pad">
       <Container>
         <SectionHeading light eyebrow="Who Should Join?" title="Strategic Skill Enhancement" description="Learning pathways for professionals at every stage of their career." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

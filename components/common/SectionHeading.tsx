@@ -14,7 +14,7 @@ export default function SectionHeading({
   return (
     <div className="mx-auto mb-12 max-w-3xl text-center">
       {eyebrow && (
-        <p className={cn("mb-3 text-sm font-bold uppercase tracking-[0.16em]", light ? "text-blue-200" : "text-blue-600")}>
+        <p className={cn("mb-3 text-sm font-bold uppercase tracking-[0.16em]", light ? "text-blue-100" : "text-blue-600")}>
           {eyebrow}
         </p>
       )}

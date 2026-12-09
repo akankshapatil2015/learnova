@@ -1,8 +1,7 @@
 import Image from "next/image";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import Button from "../common/Button";
-
-const features = ["Tailored Solutions", "Industry Insights", "Expert Guidance", "Measurable Impact"];
+import { heroHighlights } from "@/lib/constants";
 
 export default function Hero() {
   return (
@@ -19,15 +18,15 @@ export default function Hero() {
               Cultivate high-performance teams through expert learning.
             </p>
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              {features.map((feature) => (
+              {heroHighlights.map((feature) => (
                 <div key={feature} className="flex items-center gap-2 text-sm font-semibold text-slate-700">
-                  <CheckCircle2 size={19} className="shrink-0 text-green-600" />
+                  <CheckCircle2 size={19} className="shrink-0 text-green-600" aria-hidden />
                   {feature}
                 </div>
               ))}
             </div>
             <Button href="#contact" className="mt-9">
-              Enquire Now <ArrowRight size={18} className="ml-2" />
+              Enquire Now <ArrowRight size={18} className="ml-2" aria-hidden />
             </Button>
           </div>
           <div className="flex items-end justify-center px-4 pt-2 lg:px-0 lg:pt-8">

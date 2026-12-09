@@ -7,7 +7,7 @@ import { useState } from "react";
 
 import MobileMenu from "./MobileMenu";
 import Button from "../common/Button";
-import { navigation } from "@/lib/navigation";
+import { desktopNavigation } from "@/lib/navigation";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -30,7 +30,7 @@ export default function Navbar() {
 
           {/* Desktop Navigation */}
           <nav className="hidden items-center gap-6 xl:flex">
-            {navigation.slice(0, 7).map((item) => (
+            {desktopNavigation.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

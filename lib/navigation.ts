@@ -1,4 +1,6 @@
-export const navigation = [
+import type { NavItem } from "@/types";
+
+export const navigation: NavItem[] = [
   { label: "Home", href: "#home" },
   { label: "Stats", href: "#stats" },
   { label: "Clients", href: "#clients" },
@@ -9,7 +11,10 @@ export const navigation = [
   { label: "Testimonials", href: "#testimonials" },
 ];
 
-export const footerLinks = [
+/** The desktop bar has room for fewer links than the mobile drawer. */
+export const desktopNavigation = navigation.slice(0, 7);
+
+export const footerLinks: NavItem[] = [
   { label: "Home", href: "#home" },
   { label: "Our Track Record", href: "#stats" },
   { label: "Our Solutions", href: "#edge" },

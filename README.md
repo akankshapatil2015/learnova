@@ -17,7 +17,8 @@ https://github.com/akankshapatil2015/accredian-enterprise-clone
 - TypeScript
 - Tailwind CSS v4
 - Lucide React
-- Next.js Route Handler for the lead form
+- Server Actions + `useActionState` for the enquiry form
+- Zod (one schema shared by client and server)
 
 ## Features
 
@@ -27,8 +28,8 @@ https://github.com/akankshapatil2015/accredian-enterprise-clone
 - Reusable UI components
 - Data-driven statistics, client logos, solutions, audience cards and testimonials
 - Interactive FAQ accordion
-- Functional lead capture form
-- Mock API endpoint at `POST /api/contact`
+- Enquiry form with field-level validation that also works with JavaScript disabled
+- Accessible: WCAG 2.2 AA (axe-core), keyboard-friendly modal menu, skip link
 - SEO-friendly page metadata
 - Optimized local hero images using `next/image`
 
@@ -36,19 +37,25 @@ https://github.com/akankshapatil2015/accredian-enterprise-clone
 
 ```text
 app/
-  api/contact/route.ts
+  actions/enquiry.ts      Server Action for the enquiry form
   globals.css
   layout.tsx
   page.tsx
 
 components/
-  common/
-  layout/
-  section/
+  common/                 Button, Card, FormField, Accordion…
+  forms/EnquiryForm.tsx   Client form (useActionState)
+  layout/                 Navbar, MobileMenu (<dialog>), Footer
+  section/                Page sections
 
 lib/
-  constants.ts
+  constants.ts            Typed page content
+  enquiry/schema.ts       Zod schema shared by client and server
+  enquiry/store.ts        Persistence (placeholder until a database is added)
   navigation.ts
+  utils.ts                cn() class-name helper
+
+types/index.ts
 
 public/images/
   corporate-big-hero.webp
@@ -71,15 +78,16 @@ npm run build
 npm start
 ```
 
-## API
+## Enquiry form
 
-The enquiry form sends a `POST` request to:
+The form posts to the `submitEnquiry` Server Action (`app/actions/enquiry.ts`) through React's `useActionState`.
 
-```text
-/api/contact
-```
+- **One schema, two checks.** `lib/enquiry/schema.ts` is used in the browser for instant feedback and again on the server, which treats every request as untrusted.
+- **Works without JavaScript.** The server returns per-field errors and the user's input, so the form re-renders correctly even when JS is disabled.
+- **Accessible errors.** Invalid fields get `aria-invalid` and point at their message with `aria-describedby`; focus moves to the first invalid field and the result is announced through a live region.
+- **Minimal response.** The action returns only a status, a message, field errors and the user's own values — never internal data.
 
-The current implementation validates required fields and logs the submission on the server. For production, I would connect this route to a database/CRM and add email notifications.
+Submissions are currently only acknowledged in the server log (by id and company, without personal data). Storing them in a database is the next step.
 
 ## Approach
 

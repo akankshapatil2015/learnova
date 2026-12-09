@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { site } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,9 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Accredian Enterprise | Corporate Learning & Training",
-  description:
-    "Build high-performance teams with tailored corporate learning, domain expertise and measurable training outcomes.",
+  title: `${site.product} — Upskilling programs for teams`,
+  description: site.description,
 };
 
 export default function RootLayout({

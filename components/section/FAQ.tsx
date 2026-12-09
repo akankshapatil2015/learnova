@@ -7,7 +7,7 @@ export default function FAQ() {
   return (
     <section id="faq" className="section-pad">
       <Container>
-        <SectionHeading eyebrow="Frequently Asked Questions" title="About the Course" />
+        <SectionHeading eyebrow="FAQs" title="Questions teams ask us" />
         <div className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white px-5 shadow-sm sm:px-8">
           {faqs.map((faq) => <Accordion key={faq.question} {...faq} />)}
         </div>

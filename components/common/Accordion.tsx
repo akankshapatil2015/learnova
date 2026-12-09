@@ -21,13 +21,13 @@ export default function Accordion({ question, answer }: FAQ) {
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls={panelId}
-          className="flex w-full items-center justify-between gap-6 py-5 text-left font-bold text-slate-900 hover:text-blue-600"
+          className="flex w-full items-center justify-between gap-6 py-5 text-left font-bold text-slate-900 hover:text-brand-600"
         >
           <span>{question}</span>
           <ChevronDown
             aria-hidden
             size={20}
-            className={cn("shrink-0 transition-transform", open && "rotate-180 text-blue-600")}
+            className={cn("shrink-0 transition-transform", open && "rotate-180 text-brand-600")}
           />
         </button>
       </h3>

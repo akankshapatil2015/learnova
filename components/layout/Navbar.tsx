@@ -1,13 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { Menu } from "lucide-react";
 import { useCallback, useState } from "react";
 
 import MobileMenu from "./MobileMenu";
 import Button from "../common/Button";
-import { desktopNavigation } from "@/lib/navigation";
+import Logo from "../common/Logo";
+import { navigation } from "@/lib/navigation";
+import { site } from "@/lib/site";
 
 const MOBILE_MENU_ID = "mobile-menu";
 
@@ -19,23 +20,16 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/95 shadow-sm backdrop-blur">
         <div className="section-shell flex h-[76px] items-center justify-between">
-          <Link href="#home" aria-label="Accredian Enterprise home">
-            <Image
-              src="/images/logo.webp"
-              alt=""
-              width={150}
-              height={44}
-              priority
-              className="h-auto w-[140px] sm:w-[150px]"
-            />
+          <Link href="#home" aria-label={`${site.name} home`} className="rounded-lg">
+            <Logo />
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-6 xl:flex">
-            {desktopNavigation.map((item) => (
+          <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+            {navigation.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sm font-semibold text-slate-700 transition hover:text-blue-600"
+                className="text-sm font-semibold text-slate-700 transition hover:text-brand-600"
               >
                 {item.label}
               </Link>
@@ -50,7 +44,7 @@ export default function Navbar() {
 
           <button
             type="button"
-            className="rounded-lg p-2 text-slate-800 transition hover:bg-slate-100 xl:hidden"
+            className="rounded-lg p-2 text-slate-800 transition hover:bg-slate-100 lg:hidden"
             onClick={() => setOpen(true)}
             aria-label="Open navigation menu"
             aria-haspopup="dialog"

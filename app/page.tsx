@@ -1,16 +1,16 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/section/Hero";
-import Stats from "@/components/section/Stats";
 import Clients from "@/components/section/Clients";
-import AccredianEdge from "@/components/section/AccredianEdge";
-import Solutions from "@/components/section/Solutions";
-import CourseSegmentation from "@/components/section/CourseSegmentation";
+import Stats from "@/components/section/Stats";
+import WhyLearnova from "@/components/section/WhyLearnova";
+import Programs from "@/components/section/Programs";
+import Formats from "@/components/section/Formats";
 import Audience from "@/components/section/Audience";
-import CATFramework from "@/components/section/CATFramework";
-import ContactCTA from "@/components/section/ContactCTA";
-import FAQ from "@/components/section/FAQ";
+import HowItWorks from "@/components/section/HowItWorks";
 import Testimonials from "@/components/section/Testimonials";
+import FAQ from "@/components/section/FAQ";
+import ContactCTA from "@/components/section/ContactCTA";
 
 export default function Home() {
   return (
@@ -18,15 +18,15 @@ export default function Home() {
       <Navbar />
       <main id="main-content" tabIndex={-1} className="outline-none">
         <Hero />
-        <Stats />
         <Clients />
-        <AccredianEdge />
-        <Solutions />
-        <CourseSegmentation />
+        <Stats />
+        <WhyLearnova />
+        <Programs />
+        <Formats />
         <Audience />
-        <CATFramework />
-        <FAQ />
+        <HowItWorks />
         <Testimonials />
+        <FAQ />
         <ContactCTA />
       </main>
       <Footer />

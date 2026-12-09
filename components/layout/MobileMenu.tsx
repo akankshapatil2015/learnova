@@ -5,9 +5,10 @@ import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { navigation } from "@/lib/navigation";
 import Button from "../common/Button";
+import Logo from "../common/Logo";
 
-/** Matches Tailwind's `xl` breakpoint, where the desktop navigation takes over. */
-const DESKTOP_QUERY = "(min-width: 80rem)";
+/** Matches Tailwind's `lg` breakpoint, where the desktop navigation takes over. */
+const DESKTOP_QUERY = "(min-width: 64rem)";
 
 /**
  * Slide-in navigation drawer built on the native modal <dialog>:
@@ -67,7 +68,7 @@ export default function MobileMenu({
     >
       <div className="h-full overflow-y-auto p-6">
         <div className="flex items-center justify-between border-b border-slate-100 pb-5">
-          <span className="text-lg font-extrabold text-slate-950">Enterprise</span>
+          <Logo />
           <button
             type="button"
             onClick={onClose}
@@ -84,7 +85,7 @@ export default function MobileMenu({
               key={item.href}
               href={item.href}
               onClick={onClose}
-              className="border-b border-slate-100 py-4 text-base font-semibold text-slate-700 transition hover:text-blue-600"
+              className="border-b border-slate-100 py-4 text-base font-semibold text-slate-700 transition hover:text-brand-600"
             >
               {item.label}
             </Link>

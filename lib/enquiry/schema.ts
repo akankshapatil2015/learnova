@@ -3,6 +3,12 @@ import { z } from "zod";
 export const MESSAGE_MAX_LENGTH = 1000;
 
 /**
+ * Hidden "honeypot" input. People never see or fill it; naive bots fill every
+ * field, so any value here marks the submission as spam.
+ */
+export const HONEYPOT_FIELD = "website";
+
+/**
  * Single source of truth for the enquiry form.
  * Imported by the client (instant feedback) and the Server Action (the real gate),
  * so the two can never disagree about what a valid enquiry is.

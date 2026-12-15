@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef, useState, type FormEvent } from "rea
 import { submitEnquiry, type EnquiryState } from "@/app/actions/enquiry";
 import {
   ENQUIRY_FIELDS,
+  HONEYPOT_FIELD,
   MESSAGE_MAX_LENGTH,
   readEnquiryForm,
   validateEnquiry,
@@ -134,6 +135,12 @@ export default function EnquiryForm() {
             />
           )}
         </FormField>
+      </div>
+
+      {/* Honeypot: off-screen and out of the tab order and accessibility tree, so only bots fill it. */}
+      <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
+        <label htmlFor={`field-${HONEYPOT_FIELD}`}>Leave this field empty</label>
+        <input id={`field-${HONEYPOT_FIELD}`} name={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <Button type="submit" disabled={pending} className="mt-5 w-full">

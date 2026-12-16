@@ -2,7 +2,10 @@ import "server-only";
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import { env } from "@/lib/env";
-import * as schema from "./schema";
+import * as authSchema from "./auth-schema";
+import * as appSchema from "./schema";
+
+const schema = { ...appSchema, ...authSchema };
 
 function createDb(url: string) {
   // Neon's HTTP driver: one stateless request per query, suited to serverless functions.

@@ -17,6 +17,26 @@ const envSchema = z
     ENQUIRY_NOTIFY_TO: optional(z.email()),
     /** Sender address. Resend's shared address works until you verify your own domain. */
     ENQUIRY_FROM: z.string().default("Learnova <onboarding@resend.dev>"),
+
+    /** Better Auth: signs session cookies. */
+    BETTER_AUTH_SECRET: optional(z.string().min(32, { error: "must be at least 32 characters" })),
+    /** Public origin of the site, e.g. http://localhost:3000; OAuth callbacks are built from it. */
+    BETTER_AUTH_URL: optional(z.url()),
+    /** GitHub OAuth app credentials for admin sign-in. */
+    GITHUB_CLIENT_ID: optional(z.string().min(1)),
+    GITHUB_CLIENT_SECRET: optional(z.string().min(1)),
+    /** Comma-separated emails allowed into /admin. Everyone else is refused. */
+    ADMIN_EMAILS: optional(
+      z
+        .string()
+        .transform((value) =>
+          value
+            .split(",")
+            .map((email) => email.trim().toLowerCase())
+            .filter(Boolean),
+        )
+        .pipe(z.array(z.email({ error: "must be a comma-separated list of emails" })).min(1)),
+    ),
   })
   .superRefine((env, ctx) => {
     if (env.DATABASE_URL && !env.IP_HASH_SECRET) {
@@ -24,6 +44,20 @@ const envSchema = z
     }
     if (env.RESEND_API_KEY && !env.ENQUIRY_NOTIFY_TO) {
       ctx.addIssue({ code: "custom", path: ["ENQUIRY_NOTIFY_TO"], message: "is required when RESEND_API_KEY is set" });
+    }
+
+    // Admin sign-in is all-or-nothing, and needs the database for users and sessions.
+    const adminKeys = ["BETTER_AUTH_SECRET", "BETTER_AUTH_URL", "GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET", "ADMIN_EMAILS"] as const;
+    const adminConfigured = adminKeys.filter((key) => env[key] !== undefined);
+    if (adminConfigured.length > 0) {
+      for (const key of adminKeys) {
+        if (env[key] === undefined) {
+          ctx.addIssue({ code: "custom", path: [key], message: `is required when ${adminConfigured[0]} is set` });
+        }
+      }
+      if (!env.DATABASE_URL) {
+        ctx.addIssue({ code: "custom", path: ["DATABASE_URL"], message: "is required for admin sign-in" });
+      }
     }
   });
 
@@ -42,4 +76,9 @@ export const env = loadEnv();
 export const features = {
   database: Boolean(env.DATABASE_URL),
   email: Boolean(env.RESEND_API_KEY && env.ENQUIRY_NOTIFY_TO),
+  admin: Boolean(env.DATABASE_URL && env.BETTER_AUTH_SECRET && env.ADMIN_EMAILS),
 };
+
+export function isAdminEmail(email: string | null | undefined): boolean {
+  return !!email && !!env.ADMIN_EMAILS?.includes(email.toLowerCase());
+}

@@ -10,6 +10,7 @@ Marketing site and lead-capture flow for **Learnova**, a fictional corporate-ups
 - Zod — one schema shared by client and server, plus validated environment variables
 - Postgres on Neon with Drizzle ORM and Drizzle Kit migrations
 - Resend for notification emails
+- Better Auth with GitHub sign-in for the admin dashboard
 - Lucide icons
 
 ## Highlights
@@ -17,6 +18,7 @@ Marketing site and lead-capture flow for **Learnova**, a fictional corporate-ups
 - **Original brand.** SVG logo and favicon, indigo/amber palette defined as Tailwind theme tokens (`brand-*`, `accent-*`), and a hero "product mockup" built in HTML/CSS instead of stock imagery.
 - **Enquiry form that works without JavaScript.** Validation runs in the browser for instant feedback and again in a Server Action that treats every request as untrusted; with JS disabled the server re-renders field errors and the user's input.
 - **Lead pipeline.** Enquiries are stored in Postgres, the team is emailed after the response is sent, and bots are stopped by a honeypot field and per-visitor rate limiting. A failed email never loses a lead.
+- **Admin dashboard.** `/admin` lists enquiries with search, status filters and pagination, lets you mark each one new, contacted or closed, and exports CSV. Sign-in is GitHub via Better Auth, limited to an email allow-list, and every page, action and export checks the session on the server.
 - **Accessible.** WCAG 2.2 AA with 0 axe-core violations at desktop and mobile widths; a native `<dialog>` mobile menu (focus containment, Escape, focus return, scroll lock); a WAI-ARIA accordion; a skip link; and `prefers-reduced-motion` support.
 - **Data-driven content.** All copy lives in typed objects in `lib/constants.ts`, and brand details in `lib/site.ts`.
 - **Mostly static.** Only the navigation, accordion and form ship JavaScript to the browser; everything else is a Server Component.
@@ -33,6 +35,7 @@ app/
 db/
   schema.ts               Drizzle table definitions
   index.ts                Database client (null when not configured)
+  auth-schema.ts          Better Auth tables (user, session, account, verification)
 drizzle/                  Generated SQL migrations
 instrumentation.ts        Validates environment variables at server start
 
@@ -50,6 +53,9 @@ lib/
   enquiry/store.ts        Save enquiries, rate-limit lookups
   enquiry/notify.ts       Notification email (Resend)
   enquiry/client-ip.ts    Hashed visitor IP for rate limiting
+  auth.ts                 Better Auth server instance (GitHub, allow-list)
+  admin/dal.ts            requireAdmin(): the single session gate
+  admin/enquiries.ts      Admin queries; each one calls requireAdmin() itself
   navigation.ts · utils.ts
 
 types/index.ts
@@ -95,11 +101,22 @@ What happens on submit, in order:
 4. **Save** to the `enquiries` table.
 5. **Email** the team via Resend, using Next's `after()` so the visitor isn't kept waiting. Email content is HTML-escaped, and *Reply* goes straight to the sender. If sending fails, the enquiry is still stored and `notified_at` stays empty so it can be followed up.
 
+## Admin dashboard
+
+Visit `/admin`. Signing in needs the five admin keys in `.env.example` and a [GitHub OAuth app](https://github.com/settings/developers) whose callback URL is `<BETTER_AUTH_URL>/api/auth/callback/github`. Run `npm run db:migrate` to create the auth tables.
+
+Security model:
+
+- **Allow-list in two places.** A Better Auth database hook refuses to create an account for any email not in `ADMIN_EMAILS`. `requireAdmin()` checks the list again on every request, so removing an email revokes access even for existing sessions.
+- **Data Access Layer.** Admin queries call `requireAdmin()` themselves, as the Next.js docs recommend, so a page, Server Action or Route Handler can't skip the check.
+- **Never prerendered, never indexed.** Admin routes always render per request and send `noindex, nofollow`.
+- **Safe CSV.** Cells that start with `=`, `+`, `-` or `@` are neutralised, so visitor-supplied text can't run as a spreadsheet formula.
+
 ## Roadmap
 
 - [x] Store enquiries in Postgres, send email notifications, add spam protection and rate limiting
 - [ ] Cloudflare Turnstile as a second layer of bot protection
-- [ ] Admin dashboard for enquiries, behind authentication
+- [x] Admin dashboard for enquiries, behind authentication
 - [ ] Vitest + Testing Library unit tests, Playwright end-to-end tests, GitHub Actions CI
 - [ ] Open Graph images, sitemap and structured data
 

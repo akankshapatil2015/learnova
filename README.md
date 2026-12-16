@@ -2,6 +2,8 @@
 
 Marketing site and lead-capture flow for **Learnova**, a fictional corporate-upskilling company. It's a portfolio project: the brand, logo, copy and product mockup are original, and the clients, people and figures on the page are illustrative.
 
+**Live site:** https://learnova-akanksha.vercel.app
+
 ## Tech stack
 
 - Next.js 16 (App Router) · React 19 · TypeScript

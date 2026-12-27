@@ -1,4 +1,9 @@
-import { STATUSES, type EnquiryFilters, type EnquiryStatus } from "./enquiries";
+// Statuses come from the schema rather than ./enquiries, which is server-only,
+// so this module stays importable in unit tests.
+import { enquiryStatus } from "@/db/schema";
+import type { EnquiryFilters, EnquiryStatus } from "./enquiries";
+
+const STATUSES = enquiryStatus.enumValues;
 
 type SearchParams = Record<string, string | string[] | undefined>;
 

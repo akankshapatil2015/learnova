@@ -4,6 +4,8 @@ Marketing site and lead-capture flow for **Learnova**, a fictional corporate-ups
 
 **Live site:** https://learnova-akanksha.vercel.app
 
+[![CI](https://github.com/akankshapatil2015/learnova/actions/workflows/ci.yml/badge.svg)](https://github.com/akankshapatil2015/learnova/actions/workflows/ci.yml)
+
 ## Tech stack
 
 - Next.js 16 (App Router) · React 19 · TypeScript
@@ -13,6 +15,7 @@ Marketing site and lead-capture flow for **Learnova**, a fictional corporate-ups
 - Postgres on Neon with Drizzle ORM and Drizzle Kit migrations
 - Resend for notification emails
 - Better Auth with GitHub sign-in for the admin dashboard
+- Vitest + Testing Library, Playwright + axe-core, GitHub Actions
 - Lucide icons
 
 ## Highlights
@@ -23,6 +26,7 @@ Marketing site and lead-capture flow for **Learnova**, a fictional corporate-ups
 - **Admin dashboard.** `/admin` lists enquiries with search, status filters and pagination, lets you mark each one new, contacted or closed, and exports CSV. Sign-in is GitHub via Better Auth, limited to an email allow-list, and every page, action and export checks the session on the server.
 - **Accessible.** WCAG 2.2 AA with 0 axe-core violations at desktop and mobile widths; a native `<dialog>` mobile menu (focus containment, Escape, focus return, scroll lock); a WAI-ARIA accordion; a skip link; and `prefers-reduced-motion` support.
 - **Data-driven content.** All copy lives in typed objects in `lib/constants.ts`, and brand details in `lib/site.ts`.
+- **Tested in CI.** Unit and component tests for validation, the Server Action, the notification email and CSV escaping; end-to-end tests in desktop and mobile Chromium for accessibility, keyboard use and the form with and without JavaScript.
 - **Mostly static.** Only the navigation, accordion and form ship JavaScript to the browser; everything else is a Server Component.
 
 ## Project structure
@@ -58,9 +62,15 @@ lib/
   auth.ts                 Better Auth server instance (GitHub, allow-list)
   admin/dal.ts            requireAdmin(): the single session gate
   admin/enquiries.ts      Admin queries; each one calls requireAdmin() itself
+  admin/csv.ts            CSV export with formula-injection protection
   navigation.ts · utils.ts
 
 types/index.ts
+
+tests/
+  unit/                   Vitest: logic, Server Action and components
+  e2e/                    Playwright: accessibility, navigation, form, admin
+.github/workflows/ci.yml  Lint, types, unit tests, build and e2e on every PR
 ```
 
 ## Run locally
@@ -86,6 +96,22 @@ Production build:
 npm run build
 npm start
 ```
+
+## Tests
+
+```bash
+npm test                            # unit and component tests (Vitest)
+npm run typecheck                   # route types + tsc
+npm run build && npm run test:e2e   # end-to-end tests (Playwright)
+```
+
+The first e2e run needs a browser: `npx playwright install chromium`.
+
+- **Unit tests** cover the Zod schema, the environment rules, dashboard filters, CSV escaping and the email builder, including HTML and header injection. The `submitEnquiry` Server Action is tested with the database and email mocked: honeypot, validation, rate limit, database failure and email failure. Component tests drive the form and accordion through their accessible roles and labels.
+- **End-to-end tests** run against a production build in desktop and mobile Chromium: axe-core WCAG 2.2 AA scans of each state (home, open FAQ, form errors, open menu, sign-in page), the skip link, the mobile menu's focus trap, the form with and without JavaScript, the honeypot, and the admin redirects.
+- **No real services.** The e2e server starts with every service key blanked, so tests never write to the database or send email, even on a machine with a filled-in `.env.local`.
+
+GitHub Actions runs all of this on every pull request and every push to `main`, with no secrets configured.
 
 ## Enquiry form
 
@@ -119,7 +145,7 @@ Security model:
 - [x] Store enquiries in Postgres, send email notifications, add spam protection and rate limiting
 - [ ] Cloudflare Turnstile as a second layer of bot protection
 - [x] Admin dashboard for enquiries, behind authentication
-- [ ] Vitest + Testing Library unit tests, Playwright end-to-end tests, GitHub Actions CI
+- [x] Vitest + Testing Library unit tests, Playwright end-to-end tests, GitHub Actions CI
 - [ ] Open Graph images, sitemap and structured data
 
 ## AI usage

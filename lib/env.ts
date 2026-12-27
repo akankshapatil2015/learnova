@@ -61,8 +61,9 @@ const envSchema = z
     }
   });
 
-function loadEnv() {
-  const result = envSchema.safeParse(process.env);
+/** Validates a set of variables. Exported so the rules can be tested without touching process.env. */
+export function parseEnv(source: Record<string, string | undefined>) {
+  const result = envSchema.safeParse(source);
   if (!result.success) {
     const problems = result.error.issues.map((issue) => `  - ${issue.path.join(".")} ${issue.message}`).join("\n");
     throw new Error(`Invalid environment variables (see .env.example):\n${problems}`);
@@ -71,7 +72,7 @@ function loadEnv() {
 }
 
 /** Validated server-side configuration. Importing this in client code fails the build. */
-export const env = loadEnv();
+export const env = parseEnv(process.env);
 
 export const features = {
   database: Boolean(env.DATABASE_URL),

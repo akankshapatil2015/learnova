@@ -27,6 +27,7 @@ Marketing site and lead-capture flow for **Learnova**, a fictional corporate-ups
 - **Accessible.** WCAG 2.2 AA with 0 axe-core violations at desktop and mobile widths; a native `<dialog>` mobile menu (focus containment, Escape, focus return, scroll lock); a WAI-ARIA accordion; a skip link; and `prefers-reduced-motion` support.
 - **Data-driven content.** All copy lives in typed objects in `lib/constants.ts`, and brand details in `lib/site.ts`.
 - **Tested in CI.** Unit and component tests for validation, the Server Action, the notification email and CSV escaping; end-to-end tests in desktop and mobile Chromium for accessibility, keyboard use and the form with and without JavaScript.
+- **Ready to share and index.** A branded share image rendered from code at build time, canonical URL, Open Graph and X tags, `robots.txt` and sitemap that keep crawlers out of `/admin`, schema.org structured data, and an Apple touch icon.
 - **Mostly static.** Only the navigation, accordion and form ship JavaScript to the browser; everything else is a Server Component.
 
 ## Project structure
@@ -35,8 +36,12 @@ Marketing site and lead-capture flow for **Learnova**, a fictional corporate-ups
 app/
   actions/enquiry.ts      Server Action for the enquiry form
   icon.svg                Favicon (Learnova mark)
+  apple-icon.tsx          iOS home-screen icon, rendered to PNG
+  opengraph-image.tsx     Share image for social and messaging apps
+  robots.ts · sitemap.ts
   globals.css             Tailwind setup and brand tokens
-  layout.tsx · page.tsx
+  layout.tsx · page.tsx   Site-wide metadata · home page and its structured data
+assets/fonts/             Geist TTFs for the share image (SIL Open Font License)
 
 db/
   schema.ts               Drizzle table definitions
@@ -52,7 +57,8 @@ components/
   section/                Page sections, incl. HeroVisual mockup
 
 lib/
-  site.ts                 Brand name, contact details
+  site.ts                 Brand name, production URL, contact details
+  structured-data.ts      schema.org Organization and WebSite
   constants.ts            Typed page content
   env.ts                  Validated environment variables
   enquiry/schema.ts       Zod schema shared by client and server
@@ -108,7 +114,7 @@ npm run build && npm run test:e2e   # end-to-end tests (Playwright)
 The first e2e run needs a browser: `npx playwright install chromium`.
 
 - **Unit tests** cover the Zod schema, the environment rules, dashboard filters, CSV escaping and the email builder, including HTML and header injection. The `submitEnquiry` Server Action is tested with the database and email mocked: honeypot, validation, rate limit, database failure and email failure. Component tests drive the form and accordion through their accessible roles and labels.
-- **End-to-end tests** run against a production build in desktop and mobile Chromium: axe-core WCAG 2.2 AA scans of each state (home, open FAQ, form errors, open menu, sign-in page), the skip link, the mobile menu's focus trap, the form with and without JavaScript, the honeypot, and the admin redirects.
+- **End-to-end tests** run against a production build in desktop and mobile Chromium: axe-core WCAG 2.2 AA scans of each state (home, open FAQ, form errors, open menu, sign-in page), the skip link, the mobile menu's focus trap, the form with and without JavaScript, the honeypot, the admin redirects, and the share tags, share image, robots.txt and sitemap.
 - **No real services.** The e2e server starts with every service key blanked, so tests never write to the database or send email, even on a machine with a filled-in `.env.local`.
 
 GitHub Actions runs all of this on every pull request and every push to `main`, with no secrets configured.
@@ -146,7 +152,7 @@ Security model:
 - [ ] Cloudflare Turnstile as a second layer of bot protection
 - [x] Admin dashboard for enquiries, behind authentication
 - [x] Vitest + Testing Library unit tests, Playwright end-to-end tests, GitHub Actions CI
-- [ ] Open Graph images, sitemap and structured data
+- [x] Open Graph images, sitemap and structured data
 
 ## AI usage
 

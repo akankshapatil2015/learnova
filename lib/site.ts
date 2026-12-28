@@ -9,6 +9,9 @@ export const site = {
   tagline: "Upskill your teams for what’s next.",
   description:
     "Learnova helps companies upskill their teams with live, practitioner-led programs in AI, data, product and leadership — designed around business goals and measured against them.",
+  /** Production address. Canonical URLs, share images, the sitemap and structured data are built from it. */
+  url: "https://learnova-akanksha.vercel.app",
+  locale: "en_IN",
   email: "enterprise@learnova.example",
   city: "Pune, India",
   author: {
